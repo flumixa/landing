@@ -32,7 +32,7 @@ export function Screenshots() {
                     ))}
                   </ul>
                 </div>
-                <div className="shot">
+                <div className="shot" role="img" aria-label={t.a11y.shots[i]}>
                   <Screen />
                 </div>
               </div>

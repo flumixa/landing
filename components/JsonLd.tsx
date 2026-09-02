@@ -1,110 +1,122 @@
-import { SEO_EN, SITE } from "@/lib/seo";
+import { DICT, type Lang } from "@/lib/i18n";
+import { SITE, seoFor } from "@/lib/seo";
 
-export function JsonLd() {
+/** FAQ answers carry inline markup for the page; structured data wants plain text. */
+function plain(html: string): string {
+  return html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+}
+
+export function JsonLd({ lang }: { lang: Lang }) {
+  const t = DICT[lang];
+  const seo = seoFor(lang);
+  const appId = `${SITE.url}/#software`;
+  const orgId = `${SITE.url}/#organization`;
+  const personId = `${SITE.url}/#author`;
+
   const softwareApp = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": appId,
     name: SITE.name,
-    alternateName: "Flumixa FMS",
+    alternateName: ["Flumixa FMS", "FMS"],
     applicationCategory: "MultimediaApplication",
     applicationSubCategory: "Live streaming software",
-    operatingSystem: "macOS, Windows, Linux",
-    description: SEO_EN.description,
+    operatingSystem: "macOS 11+, Windows 10, Windows 11, Linux",
+    description: seo.description,
     url: SITE.url,
     image: `${SITE.url}/opengraph-image`,
     softwareVersion: "0.1",
     releaseNotes: `${SITE.url}/#roadmap`,
-    downloadUrl: "https://github.com/flumixa/fms/releases",
-    installUrl: "https://github.com/flumixa/fms#installation",
-    license: "https://github.com/flumixa/fms",
+    downloadUrl: `${SITE.repo}/releases`,
+    installUrl: `${SITE.repo}#installation`,
+    softwareHelp: { "@type": "CreativeWork", url: `${SITE.repo}#installation` },
+    fileSize: "150 MB",
     isAccessibleForFree: true,
     inLanguage: ["en", "ru"],
-    author: {
-      "@type": "Person",
-      name: SITE.author,
-    },
+    author: { "@id": personId },
+    publisher: { "@id": orgId },
     offers: {
       "@type": "Offer",
       price: "0",
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
+      category: "free",
     },
-    aggregateRating: undefined,
-    featureList: [
-      "Multi-source RTMP ingest",
-      "A/V mixer with sync offset",
-      "One-click recording to MP4",
-      "One-shot and recurring scheduler",
-      "Multi-destination broadcast (YouTube, Twitch, Kick, RTMP)",
-      "LAN preview over HLS",
-    ],
+    featureList: t.features.items.map((f) => `${f.t}: ${f.d}`),
     screenshot: [`${SITE.url}/opengraph-image`],
   };
 
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": orgId,
     name: SITE.shortName,
     url: SITE.url,
     logo: `${SITE.url}/logo.svg`,
-    sameAs: ["https://github.com/flumixa/fms"],
-    founder: { "@type": "Person", name: SITE.author },
+    sameAs: [SITE.repo],
+    founder: { "@id": personId },
+  };
+
+  const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": personId,
+    name: lang === "ru" ? SITE.authorRu : SITE.author,
+    url: SITE.url,
   };
 
   const website = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${SITE.url}/#website`,
     name: SITE.name,
     url: SITE.url,
+    description: seo.description,
     inLanguage: ["en", "ru"],
-    publisher: { "@type": "Organization", name: SITE.shortName },
+    publisher: { "@id": orgId },
+    about: { "@id": appId },
   };
 
   const faq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Is it really free?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "During public beta — yes, fully free with no limits. Eventually FMS will move to a freemium model. The free tier will retain core mixing, streaming, and recording.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How does this compare to OBS?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "OBS is a single-machine production switcher with a scene composer. FMS is a media server: it ingests RTMP from upstream encoders, mixes/records/schedules them, and pushes to multiple destinations.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Where are recordings saved?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "A folder you choose, set in Recordings → Change folder. Default is your OS’s Videos directory. Files are written as native MP4 with full broadcast quality.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How many destinations can I push to at once?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "No hard limit. The practical cap is your upstream bandwidth — each destination gets the full encoded stream.",
-        },
-      },
-    ],
+    "@id": `${SITE.url}/#faq`,
+    inLanguage: lang,
+    mainEntity: t.faq.items.map((it) => ({
+      "@type": "Question",
+      name: plain(it.q),
+      acceptedAnswer: { "@type": "Answer", text: plain(it.a) },
+    })),
   };
+
+  const howTo = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "@id": `${SITE.url}/#quickstart`,
+    name: t.quickstart.title,
+    description: t.quickstart.sub,
+    inLanguage: lang,
+    tool: [{ "@type": "HowToTool", name: SITE.name }],
+    step: t.quickstart.steps.map((s, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      name: s.t,
+      text: s.d,
+      url: `${SITE.url}/#quickstart`,
+    })),
+  };
+
+  const blocks = [softwareApp, organization, person, website, faq, howTo];
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApp) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
+      {blocks.map((block, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(block) }}
+        />
+      ))}
     </>
   );
 }

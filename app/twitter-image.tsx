@@ -1,9 +1,10 @@
-import OpengraphImage from "./opengraph-image";
+import { OG_SIZE, renderOgImage } from "@/lib/og-image";
+import { SEO_EN } from "@/lib/seo";
 
-export const alt = "Flumixa Media Server — Multi-stream broadcasting on your machine";
-export const size = { width: 1200, height: 630 };
+export const alt = SEO_EN.ogImageAlt;
+export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export default function TwitterImage() {
-  return OpengraphImage();
+  return renderOgImage("en");
 }

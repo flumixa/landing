@@ -7,7 +7,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/_next/"],
+        // `/_next/` stays crawlable: blocking it hides the CSS and JS crawlers need to render the page.
+        disallow: ["/api/"],
       },
     ],
     sitemap: `${SITE.url}/sitemap.xml`,

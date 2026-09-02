@@ -3,10 +3,19 @@ import { NextResponse, type NextRequest } from "next/server";
 export const LANG_COOKIE = "flumixa-lang";
 export const REGION_COOKIE = "flumixa-region";
 
+/** Language pinned by the URL (`/en`, `/ru`), forwarded to the layout so SSR emits the right copy. */
+export const PINNED_LANG_HEADER = "x-flumixa-pinned-lang";
+
 function detectFromAcceptLanguage(header: string | null): "en" | "ru" {
   if (!header) return "en";
   const tags = header.toLowerCase().split(",").map((t) => t.trim().split(";")[0]);
   return tags.some((t) => t.startsWith("ru")) ? "ru" : "en";
+}
+
+function pinnedLang(pathname: string): "en" | "ru" | null {
+  if (pathname === "/en" || pathname.startsWith("/en/")) return "en";
+  if (pathname === "/ru" || pathname.startsWith("/ru/")) return "ru";
+  return null;
 }
 
 function detectCountry(req: NextRequest): string {
@@ -24,27 +33,31 @@ function detectCountry(req: NextRequest): string {
 }
 
 export function proxy(req: NextRequest) {
+  const pinned = pinnedLang(req.nextUrl.pathname);
   const existingLang = req.cookies.get(LANG_COOKIE)?.value;
   const existingRegion = req.cookies.get(REGION_COOKIE);
 
   const langValid = existingLang === "en" || existingLang === "ru";
-  const needsLang = !langValid;
+  // A pinned URL is an explicit choice — mirror it into the cookie so `/` agrees later.
+  const needsLang = pinned ? existingLang !== pinned : !langValid;
   const needsRegion = !existingRegion;
 
-  if (!needsLang && !needsRegion) {
-    return NextResponse.next();
-  }
-
-  const lang = langValid
-    ? (existingLang as "en" | "ru")
-    : detectFromAcceptLanguage(req.headers.get("accept-language"));
+  const lang =
+    pinned ??
+    (langValid
+      ? (existingLang as "en" | "ru")
+      : detectFromAcceptLanguage(req.headers.get("accept-language")));
   const country = existingRegion?.value ?? detectCountry(req);
 
   // Mirror onto the incoming request so the layout's cookies() reads fresh values.
   req.cookies.set(LANG_COOKIE, lang);
   req.cookies.set(REGION_COOKIE, country);
 
-  const res = NextResponse.next({ request: { headers: req.headers } });
+  const requestHeaders = new Headers(req.headers);
+  if (pinned) requestHeaders.set(PINNED_LANG_HEADER, pinned);
+  else requestHeaders.delete(PINNED_LANG_HEADER);
+
+  const res = NextResponse.next({ request: { headers: requestHeaders } });
 
   if (needsLang) {
     res.cookies.set({
@@ -70,6 +83,6 @@ export function proxy(req: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|mark.svg|logo.svg|opengraph-image|twitter-image|robots.txt|sitemap.xml|manifest.webmanifest).*)",
+    "/((?!_next/static|_next/image|favicon.ico|mark.svg|logo.svg|robots.txt|sitemap.xml|manifest.webmanifest|.*opengraph-image|.*twitter-image|.*apple-icon|.*icon.svg).*)",
   ],
 };

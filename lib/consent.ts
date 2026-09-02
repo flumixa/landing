@@ -69,7 +69,7 @@ export const CONSENT_DICT: Record<Lang, ConsentDict> = {
     bannerMessageGdpr:
       "We use cookies to remember your language and (optionally) measure how the page performs. Under the GDPR you control what runs: choose Necessary only, or Accept all. You can revisit this anytime via Cookie settings in the footer.",
     bannerMessage:
-      "Мы используем cookies (Federal Law 152-FZ — persistent technical and analytics cookies count as personal data). Choose what you allow: Necessary only or Accept all. You can change this in Cookie settings.",
+      "We use cookies. Under Russian law (152-FZ), persistent technical and analytics cookies count as personal data, so we ask for your consent first. Choose Necessary only, or Accept all. You can change this later in Cookie settings.",
     bannerMessageCcpa:
       "We use cookies — including analytics. You can opt out of non-essential cookies by choosing Necessary only, or accept all to help us improve the site. Revisit anytime from Cookie settings.",
     bannerMessageDefault:
@@ -99,13 +99,13 @@ export const CONSENT_DICT: Record<Lang, ConsentDict> = {
   ru: {
     bannerTitle: "Cookies и приватность",
     bannerMessageGdpr:
-      "We use cookies for language preference and (optionally) site analytics. Under the GDPR you control what runs — choose Necessary only or Accept all. You can revisit this anytime via Cookie settings in the footer.",
+      "Мы используем cookies, чтобы запомнить язык интерфейса и — если разрешите — собирать статистику посещений. По GDPR решение за вами: только необходимые или принять всё. Вернуться к выбору можно в любой момент через «Настройки cookie» внизу страницы.",
     bannerMessage:
-      "Мы используем cookies. По позиции Роскомнадзора и положениям 152-ФЗ долговременные технические и аналитические cookies относятся к персональным данным — поэтому спрашиваем согласие. Выберите: только необходимые или принять всё. Изменить выбор можно в «Настройки cookie» в футере.",
+      "Мы используем cookies. По 152-ФЗ и позиции Роскомнадзора долговременные технические и аналитические cookies относятся к персональным данным, поэтому спрашиваем согласие. Выберите «Только необходимые» или «Принять всё». Изменить выбор можно в разделе «Настройки cookie» внизу страницы.",
     bannerMessageCcpa:
-      "Мы используем cookies, включая аналитику. Вы можете отключить необязательные — «Только необходимые», или принять всё. Изменить выбор можно в «Настройки cookie».",
+      "Мы используем cookies, в том числе аналитические. Необязательные можно отключить кнопкой «Только необходимые» либо принять всё. Изменить выбор можно в разделе «Настройки cookie».",
     bannerMessageDefault:
-      "Мы используем cookies, чтобы запомнить настройки и измерять работу сайта. Выберите «Только необходимые» или «Принять всё». Изменить выбор можно в «Настройки cookie».",
+      "Мы используем cookies, чтобы запоминать ваши настройки и понимать, как работает сайт. Выберите «Только необходимые» или «Принять всё». Изменить выбор можно в разделе «Настройки cookie».",
     acceptAll: "Принять всё",
     rejectAll: "Только необходимые",
     manage: "Настройки",
@@ -113,19 +113,19 @@ export const CONSENT_DICT: Record<Lang, ConsentDict> = {
     footerLink: "Настройки cookie",
     modalTitle: "Настройки cookies",
     modalIntro:
-      "Переключайте категории. Необходимые включены всегда — без них сайт работать не сможет.",
+      "Включайте и выключайте категории по своему усмотрению. Необходимые работают всегда — без них сайт не откроется.",
     categoryNecessaryTitle: "Строго необходимые",
     categoryNecessaryDesc:
-      "Языковая настройка, определение региона, безопасность. Отключить нельзя.",
+      "Хранят выбранный язык, определяют регион и отвечают за безопасность. Отключить их нельзя.",
     categoryFunctionalTitle: "Функциональные",
     categoryFunctionalDesc:
-      "Запоминание выборов и настроек интерфейса. По умолчанию выключено.",
+      "Запоминают ваши настройки интерфейса. По умолчанию выключены.",
     categoryAnalyticsTitle: "Аналитика",
     categoryAnalyticsDesc:
-      "Яндекс Метрика — анонимная статистика по трафику и взаимодействиям, чтобы улучшать сайт.",
+      "Яндекс Метрика: обезличенная статистика посещений и действий на сайте — по ней мы понимаем, что стоит улучшить.",
     categoryMarketingTitle: "Маркетинг",
     categoryMarketingDesc:
-      "Сейчас не используется. Зарезервировано на будущее (атрибуция рекламы, ретаргетинг); запросим согласие повторно перед подключением.",
+      "Сейчас не используются. Оставлены на будущее — для оценки эффективности рекламы и ретаргетинга. Прежде чем включить, спросим согласие ещё раз.",
     always: "Всегда включено",
   },
 };

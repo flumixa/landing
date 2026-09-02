@@ -101,13 +101,14 @@ img { max-width: 100%; }
   border: 1px solid var(--border); border-radius: var(--r-pill);
   background: var(--surface-2);
 }
-.lang-toggle button {
+.lang-toggle a {
   background: transparent; border: 0; cursor: pointer;
   font: 600 11px/1 var(--font-mono); color: var(--fg-3);
   letter-spacing: 0.04em; padding: 5px 10px; border-radius: var(--r-pill);
-  text-transform: uppercase;
+  text-transform: uppercase; text-decoration: none;
 }
-.lang-toggle button.active {
+.lang-toggle a:hover { color: var(--fg); }
+.lang-toggle a.active {
   background: var(--surface); color: var(--fg);
   box-shadow: var(--shadow-1);
 }

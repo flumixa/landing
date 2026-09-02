@@ -1,81 +1,112 @@
+import type { Lang } from "./i18n";
+
 export const SITE = {
   url: "https://flumixa.com",
   name: "Flumixa Media Server",
   shortName: "Flumixa",
   author: "Alexander Sharapov",
+  authorRu: "Александр Шарапов",
   twitter: "@flumixa",
+  repo: "https://github.com/flumixa/fms",
   locale: "en_US",
   altLocale: "ru_RU",
 };
 
-export const SEO_EN = {
-  title: "Flumixa Media Server — Multi-stream broadcasting on your machine",
+export interface Seo {
+  title: string;
+  titleShort: string;
+  description: string;
+  ogTitle: string;
+  ogDescription: string;
+  ogImageAlt: string;
+}
+
+export const SEO_EN: Seo = {
+  title: "Multi-Stream to YouTube, Twitch & Kick — Flumixa Media Server",
   titleShort: "Flumixa Media Server",
   description:
-    "Free, cross-platform desktop app for multi-stream broadcasting. Ingest RTMP from any encoder, mix A/V, record locally, schedule automations, and broadcast to YouTube, Twitch, Kick simultaneously. macOS, Windows, Linux.",
-  ogTitle: "Flumixa Media Server — Multi-stream broadcasting, on your machine",
+    "Free desktop app for macOS, Windows and Linux: RTMP ingest, video and audio mixing, local recording, scheduling and simultaneous streaming to YouTube, Twitch and Kick.",
+  ogTitle: "Flumixa Media Server — multi-stream broadcasting on your machine",
   ogDescription:
-    "Pull RTMP from any encoder, mix audio across cameras, record locally, schedule automations, and broadcast to YouTube, Twitch, Kick — all at once. Cross-platform desktop. No cloud lock-in.",
+    "Ingest RTMP from any encoder, mix video and audio, record locally, schedule broadcasts and stream to YouTube, Twitch and Kick at once. No cloud, no subscription.",
+  ogImageAlt: "Flumixa Media Server — multi-stream broadcasting from macOS, Windows and Linux",
 };
 
-export const SEO_RU = {
-  title: "Flumixa Media Server — мультистриминг на вашей машине",
+export const SEO_RU: Seo = {
+  title: "Мультистриминг на YouTube, Twitch и Kick — Flumixa Media Server",
   titleShort: "Flumixa Media Server",
   description:
-    "Бесплатное кросс-платформенное десктопное приложение для мультистриминга. Приём RTMP с любого энкодера, A/V микшер, запись, расписание и одновременное вещание на YouTube, Twitch, Kick. macOS, Windows, Linux.",
-  ogTitle: "Flumixa Media Server — мультистриминг, на вашей машине",
+    "Бесплатная программа для macOS, Windows и Linux: приём RTMP, микшер видео и звука, запись эфира, расписание и одновременная трансляция на YouTube, Twitch и Kick.",
+  ogTitle: "Flumixa Media Server — мультистриминг на вашем компьютере",
   ogDescription:
-    "Принимайте RTMP с любого энкодера, миксуйте звук, пишите локально, ставьте задания по расписанию и вещайте на YouTube, Twitch, Kick — одновременно. Без облачной привязки.",
+    "Принимайте RTMP с любого энкодера, сводите видео и звук, пишите эфир на диск и вещайте на YouTube, Twitch и Kick одновременно. Без облака и без подписки.",
+  ogImageAlt: "Flumixa Media Server — мультистриминг с компьютера на macOS, Windows и Linux",
 };
+
+export const SEO: Record<Lang, Seo> = { en: SEO_EN, ru: SEO_RU };
+
+export function seoFor(lang: Lang): Seo {
+  return SEO[lang];
+}
 
 export const KEYWORDS_EN = [
   "multi-stream broadcasting",
-  "multi-streaming software",
-  "RTMP server",
-  "media server",
-  "live streaming software",
-  "broadcast software",
-  "stream to YouTube and Twitch simultaneously",
+  "multistreaming software",
+  "stream to YouTube and Twitch at the same time",
   "stream to multiple platforms",
   "multi-destination streaming",
-  "OBS alternative",
+  "RTMP server",
+  "RTMP media server",
   "RTMP ingest",
-  "A/V mixer",
-  "screen recording streaming",
-  "LAN preview HLS",
+  "live streaming software",
+  "broadcast software",
+  "OBS alternative",
+  "Restream alternative",
+  "video and audio mixer",
+  "record live stream to MP4",
   "stream scheduler",
+  "LAN preview over HLS",
   "macOS streaming app",
   "Windows streaming software",
   "Linux streaming app",
   "free streaming software",
-  "cross-platform broadcaster",
-  "Restream alternative",
-  "Kick streaming",
+  "Kick streaming software",
 ];
 
 export const KEYWORDS_RU = [
   "мультистриминг",
-  "мульти стриминг",
-  "RTMP сервер",
-  "медиа сервер",
   "программа для стрима",
-  "программа для трансляции",
-  "вещание на ютуб и твич одновременно",
+  "программа для трансляций",
+  "трансляция на несколько площадок",
+  "одновременная трансляция на YouTube и Twitch",
   "стрим на несколько платформ",
-  "одновременная трансляция",
-  "альтернатива OBS",
+  "RTMP сервер",
+  "медиасервер RTMP",
   "приём RTMP",
-  "A/V микшер",
-  "запись стрима",
-  "локальное превью HLS",
-  "планировщик трансляций",
-  "стриминг на маке",
-  "стрим на windows",
-  "стрим на linux",
-  "бесплатная программа для стрима",
-  "кроссплатформенный стример",
+  "альтернатива OBS",
   "альтернатива Restream",
-  "трансляция Kick",
+  "микшер видео и звука",
+  "запись стрима в MP4",
+  "планировщик трансляций",
+  "просмотр эфира по локальной сети",
+  "стриминг на macOS",
+  "программа для стрима на Windows",
+  "стриминг на Linux",
+  "бесплатная программа для стрима",
+  "трансляция на Kick",
 ];
 
-export const KEYWORDS_ALL = [...KEYWORDS_EN, ...KEYWORDS_RU];
+export const KEYWORDS: Record<Lang, string[]> = { en: KEYWORDS_EN, ru: KEYWORDS_RU };
+
+/** Paths that serve a single, pinned language. `/` negotiates the language per visitor. */
+export const LANG_PATH: Record<Lang, string> = { en: "/en", ru: "/ru" };
+
+/**
+ * hreflang map shared by every page: the two pinned URLs plus `/` as x-default,
+ * which is what Google expects from a language-negotiating entry page.
+ */
+export const HREFLANG = {
+  "en-US": LANG_PATH.en,
+  "ru-RU": LANG_PATH.ru,
+  "x-default": "/",
+} as const;
