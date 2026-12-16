@@ -55,7 +55,7 @@ export function CookieSettingsModal() {
             type="button"
             className="consent-modal-close"
             onClick={closeModal}
-            aria-label="Close"
+            aria-label={t.close}
           >
             <X size={18} />
           </button>
@@ -96,7 +96,7 @@ export function CookieSettingsModal() {
 
         <footer className="consent-modal-footer">
           <button type="button" className="btn btn-secondary" onClick={closeModal}>
-            {t.manage}
+            {t.cancel}
           </button>
           <button type="button" className="btn btn-primary" onClick={handleSave}>
             {t.save}
@@ -129,6 +129,7 @@ function ConsentRow({
       <button
         type="button"
         role="switch"
+        aria-label={title}
         aria-checked={value}
         className={`consent-switch${value ? " on" : ""}`}
         onClick={() => onChange(!value)}

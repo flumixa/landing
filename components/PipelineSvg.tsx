@@ -116,7 +116,7 @@ export function PipelineSvg() {
 
       <text x="130" y="338" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700" fill="#7B8290" letterSpacing="1.5">SOURCES</text>
       <text x="525" y="338" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700" fill="#7B8290" letterSpacing="1.5">MEDIA SERVER</text>
-      <text x="970" y="338" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700" fill="#7B8290" letterSpacing="1.5">DESTINATIONS</text>
+      <text x="970" y="338" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700" fill="#7B8290" letterSpacing="1.5">ANY RTMP DESTINATION</text>
     </svg>
   );
 }

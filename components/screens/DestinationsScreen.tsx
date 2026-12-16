@@ -43,7 +43,7 @@ export function DestinationsScreen() {
       <g transform="translate(370, 160)">
         <rect width="214" height="92" rx="8" fill="#FFFFFF" stroke="#E3E5EA" strokeDasharray="4 4" />
         <text x="107" y="44" textAnchor="middle" fontFamily="Inter" fontSize="11" fill="#7B8290">+ Add destination</text>
-        <text x="107" y="60" textAnchor="middle" fontFamily="JetBrains Mono" fontSize="9" fill="#ADB3BC">RTMP · YT · Twitch · Kick</text>
+        <text x="107" y="60" textAnchor="middle" fontFamily="JetBrains Mono" fontSize="9" fill="#ADB3BC">Any platform that supports RTMP</text>
       </g>
       <rect x="140" y="270" width="444" height="86" rx="8" fill="#FFFFFF" stroke="#E3E5EA" />
       <text x="156" y="290" fontFamily="JetBrains Mono" fontSize="9" fontWeight="700" fill="#7B8290" letterSpacing="1">COMBINED OUTPUT</text>

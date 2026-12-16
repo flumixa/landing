@@ -48,6 +48,8 @@ export interface ConsentDict {
   acceptAll: string;
   rejectAll: string;
   manage: string;
+  cancel: string;
+  close: string;
   save: string;
   footerLink: string;
   modalTitle: string;
@@ -65,68 +67,72 @@ export interface ConsentDict {
 
 export const CONSENT_DICT: Record<Lang, ConsentDict> = {
   en: {
-    bannerTitle: "Cookies & privacy",
+    bannerTitle: "Cookies and privacy",
     bannerMessageGdpr:
-      "We use cookies to remember your language and (optionally) measure how the page performs. Under the GDPR you control what runs: choose Necessary only, or Accept all. You can revisit this anytime via Cookie settings in the footer.",
+      "We use cookies to remember your language and, with your permission, to measure site usage. Under the GDPR, you choose which optional cookies to allow. You can change your choice anytime in Cookie settings at the bottom of the page.",
     bannerMessage:
-      "We use cookies. Under Russian law (152-FZ), persistent technical and analytics cookies count as personal data, so we ask for your consent first. Choose Necessary only, or Accept all. You can change this later in Cookie settings.",
+      "We ask for your consent because Russian law (152-FZ) treats persistent technical and analytics cookies as personal data. Select “Necessary only” or “Accept all” below. You can change your choice in Cookie settings at the bottom of the page.",
     bannerMessageCcpa:
-      "We use cookies — including analytics. You can opt out of non-essential cookies by choosing Necessary only, or accept all to help us improve the site. Revisit anytime from Cookie settings.",
+      "We use cookies, including analytics cookies. Select “Necessary only” to opt out of optional cookies or “Accept all” to help us improve the site. You can change your choice anytime in Cookie settings.",
     bannerMessageDefault:
-      "We use cookies to keep your preferences and measure how the page performs. Choose Necessary only, or Accept all. You can revisit this in Cookie settings.",
+      "We use cookies to remember your preferences and, with your permission, to measure site usage. You can change your choice anytime in Cookie settings at the bottom of the page.",
     acceptAll: "Accept all",
     rejectAll: "Necessary only",
-    manage: "Preferences",
+    manage: "Settings",
+    cancel: "Cancel",
+    close: "Close",
     save: "Save choices",
     footerLink: "Cookie settings",
-    modalTitle: "Cookie preferences",
+    modalTitle: "Cookie settings",
     modalIntro:
-      "Toggle each category. Necessary cookies are always on — without them the site can't work.",
+      "Choose which cookies to allow. Necessary cookies are always on.",
     categoryNecessaryTitle: "Strictly necessary",
     categoryNecessaryDesc:
-      "Language preference, region detection, security. Cannot be disabled.",
+      "These cookies remember your language and region and help keep the site secure.",
     categoryFunctionalTitle: "Functional",
     categoryFunctionalDesc:
-      "Remembered UI choices and preferences. Off by default.",
+      "These cookies remember your interface preferences. They’re off by default.",
     categoryAnalyticsTitle: "Analytics",
     categoryAnalyticsDesc:
-      "Yandex Metrika — anonymous traffic and interaction statistics so we can improve the site.",
+      "Yandex Metrika collects anonymous statistics about visits and interactions to help us improve the site.",
     categoryMarketingTitle: "Marketing",
     categoryMarketingDesc:
-      "Not used right now. Reserved for future ad-attribution or retargeting; we'll ask again before enabling.",
+      "We don’t use marketing cookies yet. We’ll ask for your consent again before using them to measure ad performance or for retargeting.",
     always: "Always on",
   },
   ru: {
-    bannerTitle: "Cookies и приватность",
+    bannerTitle: "Файлы cookie и конфиденциальность",
     bannerMessageGdpr:
-      "Мы используем cookies, чтобы запомнить язык интерфейса и — если разрешите — собирать статистику посещений. По GDPR решение за вами: только необходимые или принять всё. Вернуться к выбору можно в любой момент через «Настройки cookie» внизу страницы.",
+      "Мы используем файлы cookie, чтобы запомнить язык сайта. Статистику посещений собираем с вашего согласия. Согласно GDPR, вы сами решаете, какие необязательные файлы cookie разрешить. Изменить выбор можно в разделе «Настройки cookie» внизу страницы.",
     bannerMessage:
-      "Мы используем cookies. По 152-ФЗ и позиции Роскомнадзора долговременные технические и аналитические cookies относятся к персональным данным, поэтому спрашиваем согласие. Выберите «Только необходимые» или «Принять всё». Изменить выбор можно в разделе «Настройки cookie» внизу страницы.",
+      "Мы запрашиваем ваше согласие, поскольку по закону № 152-ФЗ и разъяснениям Роскомнадзора постоянные технические и аналитические файлы cookie относятся к персональным данным. Выберите «Только необходимые» или «Принять всё». Изменить выбор можно в разделе «Настройки cookie» внизу страницы.",
     bannerMessageCcpa:
-      "Мы используем cookies, в том числе аналитические. Необязательные можно отключить кнопкой «Только необходимые» либо принять всё. Изменить выбор можно в разделе «Настройки cookie».",
+      "Мы используем файлы cookie, в том числе для аналитики. Чтобы отключить необязательные файлы cookie, нажмите «Только необходимые». Если хотите помочь нам улучшить сайт, нажмите «Принять всё». Изменить выбор можно в разделе «Настройки cookie».",
     bannerMessageDefault:
-      "Мы используем cookies, чтобы запоминать ваши настройки и понимать, как работает сайт. Выберите «Только необходимые» или «Принять всё». Изменить выбор можно в разделе «Настройки cookie».",
+      "Мы используем файлы cookie, чтобы запомнить ваши настройки. С вашего согласия мы также собираем статистику посещений. Изменить выбор можно в разделе «Настройки cookie» внизу страницы.",
     acceptAll: "Принять всё",
     rejectAll: "Только необходимые",
     manage: "Настройки",
+    cancel: "Отмена",
+    close: "Закрыть",
     save: "Сохранить выбор",
     footerLink: "Настройки cookie",
-    modalTitle: "Настройки cookies",
+    modalTitle: "Настройки cookie",
     modalIntro:
-      "Включайте и выключайте категории по своему усмотрению. Необходимые работают всегда — без них сайт не откроется.",
+      "Выберите, какие файлы cookie разрешить. Необходимые файлы cookie всегда включены.",
     categoryNecessaryTitle: "Строго необходимые",
     categoryNecessaryDesc:
-      "Хранят выбранный язык, определяют регион и отвечают за безопасность. Отключить их нельзя.",
+      "Сохраняют выбранный язык и регион, помогают защитить сайт.",
     categoryFunctionalTitle: "Функциональные",
     categoryFunctionalDesc:
       "Запоминают ваши настройки интерфейса. По умолчанию выключены.",
-    categoryAnalyticsTitle: "Аналитика",
+    categoryAnalyticsTitle: "Аналитические",
     categoryAnalyticsDesc:
-      "Яндекс Метрика: обезличенная статистика посещений и действий на сайте — по ней мы понимаем, что стоит улучшить.",
-    categoryMarketingTitle: "Маркетинг",
+      "Яндекс Метрика собирает обезличенную статистику посещений и действий на сайте. Эти данные помогают нам улучшать сайт.",
+    categoryMarketingTitle: "Маркетинговые",
     categoryMarketingDesc:
-      "Сейчас не используются. Оставлены на будущее — для оценки эффективности рекламы и ретаргетинга. Прежде чем включить, спросим согласие ещё раз.",
-    always: "Всегда включено",
+      "Сейчас мы их не используем. Для оценки эффективности рекламы или ретаргетинга мы отдельно запросим ваше согласие.",
+    always: "Всегда включены",
   },
 };
 

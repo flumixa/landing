@@ -10,18 +10,18 @@ const LOGO_DATA_URI = `data:image/svg+xml;base64,${Buffer.from(LOGO_SVG).toStrin
 
 const COPY: Record<Lang, { badge: string; line1: string; line2: string; lede: string; free: string }> = {
   en: {
-    badge: "Public Beta",
-    line1: "Multi-stream broadcasting,",
-    line2: "on your machine.",
-    lede: "Pull RTMP from any encoder. Mix, record, schedule. Broadcast to YouTube, Twitch, Kick — all at once.",
+    badge: "Public beta",
+    line1: "Multistreaming",
+    line2: "from your computer",
+    lede: "Stream simultaneously to YouTube, Twitch, Kick, and other RTMP platforms. Mix audio and video, record locally, and schedule broadcasts.",
     free: "Free during beta",
   },
   ru: {
-    badge: "Публичная бета",
-    line1: "Мультистриминг и запись",
-    line2: "на вашем компьютере.",
-    lede: "Приём RTMP с любого энкодера. Сведение, запись, расписание. Эфир на YouTube, Twitch и Kick одновременно.",
-    free: "Бесплатно во время беты",
+    badge: "Открытая бета",
+    line1: "Мультистриминг",
+    line2: "на вашем компьютере",
+    lede: "Вещайте одновременно на YouTube, Twitch, Kick и других площадках по RTMP. Сводите видео и звук, планируйте и записывайте эфиры.",
+    free: "Бесплатно на время тестирования",
   },
 };
 

@@ -22,25 +22,25 @@ export interface Seo {
 }
 
 export const SEO_EN: Seo = {
-  title: "Multi-Stream to YouTube, Twitch & Kick — Flumixa Media Server",
+  title: "Multistream to YouTube, Twitch, Kick, and More — Flumixa Media Server",
   titleShort: "Flumixa Media Server",
   description:
-    "Free desktop app for macOS, Windows and Linux: RTMP ingest, video and audio mixing, local recording, scheduling and simultaneous streaming to YouTube, Twitch and Kick.",
-  ogTitle: "Flumixa Media Server — multi-stream broadcasting on your machine",
+    "Stream simultaneously to YouTube, Twitch, Kick, and other RTMP destinations. Mix, record, and schedule broadcasts for free on macOS, Windows, and Linux.",
+  ogTitle: "Flumixa Media Server — multistreaming from your computer",
   ogDescription:
-    "Ingest RTMP from any encoder, mix video and audio, record locally, schedule broadcasts and stream to YouTube, Twitch and Kick at once. No cloud, no subscription.",
-  ogImageAlt: "Flumixa Media Server — multi-stream broadcasting from macOS, Windows and Linux",
+    "Mix video and audio, record locally, and go live on YouTube, Twitch, Kick, and other RTMP platforms at once. No cloud service or subscription required.",
+  ogImageAlt: "Flumixa Media Server — multistreaming and recording on macOS, Windows, and Linux",
 };
 
 export const SEO_RU: Seo = {
-  title: "Мультистриминг на YouTube, Twitch и Kick — Flumixa Media Server",
+  title: "Мультистриминг на YouTube, Twitch, Kick и другие площадки — Flumixa Media Server",
   titleShort: "Flumixa Media Server",
   description:
-    "Бесплатная программа для macOS, Windows и Linux: приём RTMP, микшер видео и звука, запись эфира, расписание и одновременная трансляция на YouTube, Twitch и Kick.",
+    "Вещайте одновременно на YouTube, Twitch, Kick и других площадках по RTMP. Сводите видео и звук, планируйте и записывайте эфиры на macOS, Windows и Linux.",
   ogTitle: "Flumixa Media Server — мультистриминг на вашем компьютере",
   ogDescription:
-    "Принимайте RTMP с любого энкодера, сводите видео и звук, пишите эфир на диск и вещайте на YouTube, Twitch и Kick одновременно. Без облака и без подписки.",
-  ogImageAlt: "Flumixa Media Server — мультистриминг с компьютера на macOS, Windows и Linux",
+    "Сводите видео и звук, записывайте эфир на диск и вещайте одновременно на YouTube, Twitch, Kick и других площадках с поддержкой RTMP. Без облачных сервисов и подписки.",
+  ogImageAlt: "Flumixa Media Server — мультистриминг и запись эфира на macOS, Windows и Linux",
 };
 
 export const SEO: Record<Lang, Seo> = { en: SEO_EN, ru: SEO_RU };
@@ -52,7 +52,7 @@ export function seoFor(lang: Lang): Seo {
 export const KEYWORDS_EN = [
   "multi-stream broadcasting",
   "multistreaming software",
-  "stream to YouTube and Twitch at the same time",
+  "stream to YouTube, Twitch, Kick, and other RTMP platforms at once",
   "stream to multiple platforms",
   "multi-destination streaming",
   "RTMP server",
@@ -78,9 +78,9 @@ export const KEYWORDS_RU = [
   "программа для стрима",
   "программа для трансляций",
   "трансляция на несколько площадок",
-  "одновременная трансляция на YouTube и Twitch",
+  "одновременная трансляция на YouTube, Twitch, Kick и другие площадки по RTMP",
   "стрим на несколько платформ",
-  "RTMP сервер",
+  "RTMP-сервер",
   "медиасервер RTMP",
   "приём RTMP",
   "альтернатива OBS",
