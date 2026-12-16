@@ -22,9 +22,7 @@ export function Hero() {
         <div className="hero-cta">
           <a
             className="btn btn-primary btn-lg"
-            href="https://github.com/flumixa/fms/releases"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#install"
           >
             <DownloadIcon className="icon" aria-hidden />
             <span>{t.hero.cta_primary}</span>
@@ -42,7 +40,7 @@ export function Hero() {
         <div className="hero-meta">
           <span><strong>{t.hero.meta_platforms}</strong></span>
           <span className="dot">·</span>
-          <span>{t.hero.meta_size}</span>
+          <span>{t.hero.meta_release}</span>
           <span className="dot">·</span>
           <span>{t.hero.meta_lang}</span>
         </div>

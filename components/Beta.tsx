@@ -14,9 +14,7 @@ export function Beta() {
           <div className="beta-cta">
             <a
               className="btn btn-primary"
-              href="https://github.com/flumixa/fms/releases"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#install"
             >
               {t.beta.cta_download}
             </a>

@@ -1,3 +1,5 @@
+import { BETA_TAG } from "./release";
+
 export type Lang = "en" | "ru";
 
 export type FeatureIcon =
@@ -17,7 +19,7 @@ export interface Dict {
     pill_beta: string; pill_free: string;
     h1_pre: string; h1_grad: string; lede: string;
     cta_primary: string; cta_secondary: string;
-    meta_platforms: string; meta_size: string; meta_lang: string;
+    meta_platforms: string; meta_release: string; meta_lang: string;
   };
   features: {
     eyebrow: string; title: string; sub: string;
@@ -43,7 +45,7 @@ export interface Dict {
   };
   download: {
     eyebrow: string; title: string; sub: string;
-    cards: Array<{ os: string; icon: OsIcon; arch: string; desc: string; file: string }>;
+    cards: Array<{ os: string; icon: OsIcon; arch: string; desc: string }>;
     docs: string;
   };
   roadmap: {
@@ -72,7 +74,7 @@ export interface Dict {
 
 export const DICT: Record<Lang, Dict> = {
   en: {
-    nav: { features: "Features", screenshots: "Screenshots", install: "Install", roadmap: "Roadmap", faq: "FAQ" },
+    nav: { features: "Features", screenshots: "Interface previews", install: "Install", roadmap: "Roadmap", faq: "FAQ" },
     cta: { download: "Download", github: "GitHub", issues: "Report issue", getStarted: "Get started" },
     hero: {
       pill_beta: "Public beta",
@@ -83,7 +85,7 @@ export const DICT: Record<Lang, Dict> = {
       cta_primary: "Download free",
       cta_secondary: "View on GitHub",
       meta_platforms: "macOS · Windows · Linux",
-      meta_size: "~150 MB",
+      meta_release: BETA_TAG,
       meta_lang: "EN / RU interface",
     },
     features: {
@@ -112,10 +114,10 @@ export const DICT: Record<Lang, Dict> = {
     },
     shots: {
       eyebrow: "In the app",
-      title: "An interface for operators, not for screenshots",
-      sub: "Dense, technical, quick. Every value in plain sight, no chains of nested dialogs.",
+      title: "A look at the broadcast workflow",
+      sub: "These illustrations explain the workflow. The native interface looks different on each platform.",
       rows: [
-        { t: "Sources and live preview", d: "Every input on one screen: RTMP ingests, USB cameras, screen captures, media files. Click a source and its preview comes up right away.", features: ["FPS, bitrate and dropped-frame counters for each source", "Swap audio and video on the fly, without restarting the stream", "Drag to reorder, right-click for advanced settings"] },
+        { t: "Sources and live preview", d: "Send camera, screen, or audio streams via RTMP from OBS or another encoder. Local media files are a separate source type.", features: ["FPS, bitrate and dropped-frame counters for each source", "Swap audio and video on the fly, without restarting the stream", "Drag to reorder, right-click for advanced settings"] },
         { t: "Broadcasting to several destinations", d: "Add YouTube, Twitch, Kick, Restream or any custom RTMP address. Each one has its own connection status, bitrate and time on air — and the stream goes to all of them at once.", features: ["Separate connection status per destination", "Automatic reconnects with increasing back-off", "Stream key checked before you go live"] },
         { t: "Recordings and schedule", d: "Record any source or the mix to disk with one button. Jobs can be one-off or weekly, and you choose the output folder.", features: ["Plain MP4 — no re-encoding", "Broadcast quality kept intact", "If the app crashes, the unfinished file still plays"] },
       ],
@@ -130,25 +132,25 @@ export const DICT: Record<Lang, Dict> = {
     reqs: {
       eyebrow: "Requirements",
       title: "Runs on what you already have",
-      sub: "The installer is small and memory use is modest: around 512 MB when idle and about 1 GB while on air.",
+      sub: "Each platform has its own native build. Choose the archive for your operating system and processor.",
       head: { os: "Platform", ver: "Version", notes: "Notes" },
       rows: [
-        { os: "macOS", icon: "apple", ver: "11 Big Sur+", notes: "Apple Silicon (arm64) only for now. The Intel build is coming back in an upcoming release." },
-        { os: "Windows", icon: "windows", ver: "10 / 11", notes: "x64 only. Run the .exe; if SmartScreen warns you, choose “Run anyway”." },
-        { os: "Linux", icon: "linux", ver: "glibc 2.31+", notes: "Debian 11+, Ubuntu 20.04+, Fedora 33+, RHEL 9+. Needs the libwebkit2gtk-4.1 package." },
+        { os: "macOS", icon: "apple", ver: "macOS 15", notes: "Apple Silicon only. macOS 15 is the build baseline; earlier versions are unverified." },
+        { os: "Windows", icon: "windows", ver: "Windows 10 / 11", notes: "x64 only. The archive includes the .NET runtime." },
+        { os: "Linux", icon: "linux", ver: "Debian 13 baseline", notes: "x64 with GTK 4 and GStreamer. Other distributions are not verified for this beta." },
       ],
-      foot: "The app takes about 150 MB on disk · leave room to spare for your recordings.",
+      foot: "Disk use depends on the build and your recordings. Keep some free space for media.",
     },
     download: {
       eyebrow: "Install",
       title: "Pick your platform",
-      sub: "The latest release lives on GitHub, along with the detailed install guide.",
+      sub: `Download ${BETA_TAG} directly from GitHub. Follow the steps below for your platform.`,
       cards: [
-        { os: "macOS", icon: "apple", arch: "arm64 · Apple Silicon", desc: "Tar archive. Clear the quarantine flag once, drag the app to /Applications and launch it.", file: "FlumixaMediaServer-macos-arm64.tar.gz" },
-        { os: "Windows", icon: "windows", arch: "x64 · 10 / 11", desc: "Zip archive. Extract it anywhere and run FlumixaMediaServer.exe, allowing it through SmartScreen.", file: "FlumixaMediaServer-windows-amd64.zip" },
-        { os: "Linux", icon: "linux", arch: "amd64 · webkit2gtk-4.1", desc: "Tar archive. Install libwebkit2gtk-4.1-0, unpack the archive and run the binary.", file: "FlumixaMediaServer-linux-amd64.tar.gz" },
+        { os: "macOS", icon: "apple", arch: "Apple Silicon · arm64", desc: "Extract the .tar.gz, move the app to Applications, and open it." },
+        { os: "Windows", icon: "windows", arch: "x64", desc: "Extract the entire ZIP into a folder and run FlumixaMediaServer.exe from that folder." },
+        { os: "Linux", icon: "linux", arch: "x64 · amd64", desc: "Install GTK 4 and GStreamer, extract the .tar.gz into its own folder, and launch the executable. Keep the sidecar folder beside it." },
       ],
-      docs: "Full install guide on GitHub →",
+      docs: "Beta release notes on GitHub →",
     },
     roadmap: {
       eyebrow: "Roadmap",
@@ -157,7 +159,7 @@ export const DICT: Record<Lang, Dict> = {
       near_h: "Near-term",
       mid_h: "Mid-term",
       near: [
-        "Signed and notarized macOS build — no more clearing quarantine by hand",
+        "Signed and notarized macOS build",
         "Universal macOS build for Intel and Apple Silicon",
         "NSIS installer for Windows with a Start Menu entry",
         "Update notifications inside the app",
@@ -175,10 +177,10 @@ export const DICT: Record<Lang, Dict> = {
       items: [
         { q: "Is it really free?", a: "During the public beta — yes, completely, with no limits. A paid tier will appear later, but mixing, broadcasting and recording stay free. Under consideration for the paid tier: cloud relay, advanced scheduling, encoding presets and a monitoring dashboard." },
         { q: "How is this different from OBS?", a: "OBS is a software video switcher: it builds the picture out of scenes on one machine. Flumixa Media Server is a media server: it takes RTMP from external encoders (OBS included), mixes it, records it, runs it on a schedule and sends the stream to several destinations. OBS builds the scene; FMS runs the whole chain." },
-        { q: "Why does macOS say the app is damaged?", a: "It isn’t — the build simply hasn’t been notarized by Apple yet, so macOS quarantines it like any unsigned file from the internet. Run <code>xattr -dr com.apple.quarantine \"/Applications/Flumixa Media Server.app\"</code> once and the app opens normally. Signing is near the top of the roadmap." },
+        { q: "Why might macOS block the beta?", a: "The beta is not notarized by Apple. Use the archive from the official release and report the exact warning and your macOS version if it will not open." },
         { q: "Where are recordings saved?", a: "In the folder you pick under Recordings → Change folder; by default that’s your system Videos folder. Files are written as plain MP4 without re-encoding, so the output bitrate matches the source." },
         { q: "How many destinations can I broadcast to at once?", a: "There is no hard limit — your upload channel sets the ceiling, because every destination receives a full copy of the stream. A 6 Mbps broadcast to four places needs roughly 24 Mbps of upload." },
-        { q: "Where do I report bugs and request features?", a: "In GitHub issues. Include your operating system and its version, the FMS version (see About), the steps to reproduce, and attach <code>app.log</code> — the install guide says where to find it. We reply within a few days." },
+        { q: "Where do I report bugs and request features?", a: "In GitHub issues. Include your operating system and its version, the FMS version (see About), the steps to reproduce, and attach <code>app.log</code> if available. We reply within a few days." },
       ],
     },
     finalcta: {
@@ -192,11 +194,11 @@ export const DICT: Record<Lang, Dict> = {
       product_h: "Product",
       community_h: "Community",
       docs_h: "Docs",
-      product: [["Features", "#features"], ["Screenshots", "#screenshots"], ["Roadmap", "#roadmap"], ["Download", "#install"]],
+      product: [["Features", "#features"], ["Interface previews", "#screenshots"], ["Roadmap", "#roadmap"], ["Download", "#install"]],
       community: [["GitHub", "https://github.com/flumixa/fms"], ["Issues", "https://github.com/flumixa/fms/issues"], ["Releases", "https://github.com/flumixa/fms/releases"]],
-      docs: [["Install guide", "https://github.com/flumixa/fms#installation"], ["Quick start", "https://github.com/flumixa/fms#quick-start"], ["FAQ", "#faq"]],
+      docs: [["Install guide", "#install"], ["Quick start", "#quickstart"], ["FAQ", "#faq"]],
       copy: "© 2026 Alexander Sharapov. All rights reserved.",
-      version: "Public beta · v0.1",
+      version: `Public beta · ${BETA_TAG}`,
     },
     a11y: {
       langSwitcher: "Interface language",
@@ -209,7 +211,7 @@ export const DICT: Record<Lang, Dict> = {
   },
 
   ru: {
-    nav: { features: "Возможности", screenshots: "Скриншоты", install: "Установка", roadmap: "Дорожная карта", faq: "Вопросы" },
+    nav: { features: "Возможности", screenshots: "Эскизы интерфейса", install: "Установка", roadmap: "Дорожная карта", faq: "Вопросы" },
     cta: { download: "Скачать", github: "GitHub", issues: "Сообщить об ошибке", getStarted: "Начать" },
     hero: {
       pill_beta: "Публичная бета",
@@ -220,7 +222,7 @@ export const DICT: Record<Lang, Dict> = {
       cta_primary: "Скачать бесплатно",
       cta_secondary: "Открыть на GitHub",
       meta_platforms: "macOS · Windows · Linux",
-      meta_size: "~150 МБ",
+      meta_release: BETA_TAG,
       meta_lang: "Интерфейс EN / RU",
     },
     features: {
@@ -250,9 +252,9 @@ export const DICT: Record<Lang, Dict> = {
     shots: {
       eyebrow: "В приложении",
       title: "Интерфейс для тех, кто ведёт эфир",
-      sub: "Плотно, технично, быстро. Все значения на виду, без цепочек вложенных окон.",
+      sub: "Это иллюстрации рабочего процесса. Нативный интерфейс выглядит по-разному на каждой платформе.",
       rows: [
-        { t: "Источники и превью в реальном времени", d: "Все входы на одном экране: приём RTMP, USB-камеры, захват экрана, медиафайлы. Нажмите на источник — и сразу увидите его превью.", features: ["Счётчики FPS, битрейта и потерянных кадров по каждому источнику", "Смена звука и видео на лету, без перезапуска эфира", "Порядок меняется перетаскиванием, правая кнопка открывает расширенные настройки"] },
+        { t: "Источники и превью в реальном времени", d: "Потоки с камеры, экрана или аудио передаются по RTMP из OBS или другого энкодера. Локальные медиафайлы добавляются как отдельный тип источника.", features: ["Счётчики FPS, битрейта и потерянных кадров по каждому источнику", "Смена звука и видео на лету, без перезапуска эфира", "Порядок меняется перетаскиванием, правая кнопка открывает расширенные настройки"] },
         { t: "Вещание на несколько площадок", d: "Добавьте YouTube, Twitch, Kick, Restream или произвольный RTMP-адрес. У каждой площадки свой статус соединения, битрейт и время в эфире, а поток уходит на все сразу.", features: ["Отдельный статус соединения по каждой площадке", "Автоматическое переподключение с нарастающими паузами", "Проверка ключа трансляции до выхода в эфир"] },
         { t: "Записи и расписание", d: "Пишите любой источник или готовый микс на диск одной кнопкой. Задания бывают разовые и еженедельные, папку для файлов выбираете сами.", features: ["Обычный MP4 — без повторного кодирования", "Эфирное качество сохраняется полностью", "Если приложение аварийно закроется, недописанный файл всё равно откроется"] },
       ],
@@ -267,25 +269,25 @@ export const DICT: Record<Lang, Dict> = {
     reqs: {
       eyebrow: "Требования",
       title: "Работает на том, что у вас уже есть",
-      sub: "Установщик небольшой, расход памяти умеренный: около 512 МБ в простое и порядка 1 ГБ во время эфира.",
+      sub: "Для каждой платформы есть нативная сборка. Выберите архив под свою систему и процессор.",
       head: { os: "Платформа", ver: "Версия", notes: "Примечания" },
       rows: [
-        { os: "macOS", icon: "apple", ver: "11 Big Sur+", notes: "Пока только Apple Silicon (arm64). Сборка для Intel вернётся в одном из ближайших релизов." },
-        { os: "Windows", icon: "windows", ver: "10 / 11", notes: "Только x64. Запустите .exe; если SmartScreen предупредит — нажмите «Выполнить в любом случае»." },
-        { os: "Linux", icon: "linux", ver: "glibc 2.31+", notes: "Debian 11+, Ubuntu 20.04+, Fedora 33+, RHEL 9+. Нужен пакет libwebkit2gtk-4.1." },
+        { os: "macOS", icon: "apple", ver: "macOS 15", notes: "Только Apple Silicon. Сборка выполнена на macOS 15; более ранние версии не проверены." },
+        { os: "Windows", icon: "windows", ver: "Windows 10 / 11", notes: "Только x64. Среда выполнения .NET включена в архив." },
+        { os: "Linux", icon: "linux", ver: "Сборка на Debian 13", notes: "x64 с GTK 4 и GStreamer. Другие дистрибутивы для этой беты не проверены." },
       ],
-      foot: "На диске приложение занимает около 150 МБ · место под записи оставьте с запасом.",
+      foot: "Размер приложения зависит от сборки. Оставьте свободное место для записей.",
     },
     download: {
       eyebrow: "Установка",
       title: "Выберите платформу",
-      sub: "Свежий релиз лежит на GitHub, там же подробная инструкция по установке.",
+      sub: `Скачайте ${BETA_TAG} напрямую с GitHub. Инструкция для каждой платформы есть в карточке.`,
       cards: [
-        { os: "macOS", icon: "apple", arch: "arm64 · Apple Silicon", desc: "Архив tar. Один раз снимите карантин, перетащите приложение в /Applications и запускайте.", file: "FlumixaMediaServer-macos-arm64.tar.gz" },
-        { os: "Windows", icon: "windows", arch: "x64 · 10 / 11", desc: "Архив zip. Распакуйте в любую папку и запустите FlumixaMediaServer.exe, разрешив запуск в SmartScreen.", file: "FlumixaMediaServer-windows-amd64.zip" },
-        { os: "Linux", icon: "linux", arch: "amd64 · webkit2gtk-4.1", desc: "Архив tar. Установите libwebkit2gtk-4.1-0, распакуйте архив и запустите исполняемый файл.", file: "FlumixaMediaServer-linux-amd64.tar.gz" },
+        { os: "macOS", icon: "apple", arch: "Apple Silicon · arm64", desc: "Распакуйте .tar.gz, перенесите приложение в «Программы» и откройте его." },
+        { os: "Windows", icon: "windows", arch: "x64", desc: "Распакуйте весь ZIP в одну папку и запустите из неё FlumixaMediaServer.exe." },
+        { os: "Linux", icon: "linux", arch: "x64 · amd64", desc: "Установите GTK 4 и GStreamer, распакуйте .tar.gz в отдельную папку и запустите исполняемый файл. Не переносите папку sidecar отдельно от него." },
       ],
-      docs: "Полная инструкция по установке на GitHub →",
+      docs: "Заметки к бета-релизу на GitHub →",
     },
     roadmap: {
       eyebrow: "Дорожная карта",
@@ -294,7 +296,7 @@ export const DICT: Record<Lang, Dict> = {
       near_h: "Ближайшие планы",
       mid_h: "Среднесрочные планы",
       near: [
-        "Подпись и нотаризация сборки для macOS — снимать карантин вручную больше не придётся",
+        "Подпись и нотаризация сборки для macOS",
         "Универсальная сборка macOS для Intel и Apple Silicon",
         "Установщик NSIS для Windows с ярлыком в меню «Пуск»",
         "Уведомления об обновлениях прямо в приложении",
@@ -312,10 +314,10 @@ export const DICT: Record<Lang, Dict> = {
       items: [
         { q: "Это действительно бесплатно?", a: "Во время публичной беты — да, полностью и без ограничений. Позже появится платный тариф, но сведение, вещание и запись останутся бесплатными. В платную часть рассматриваем облачный ретранслятор, расширенное расписание, пресеты кодирования и панель мониторинга." },
         { q: "Чем это отличается от OBS?", a: "OBS — программный видеомикшер: он собирает картинку из сцен на одном компьютере. Flumixa Media Server — медиасервер: принимает RTMP от внешних энкодеров (в том числе от самого OBS), сводит, пишет, запускает по расписанию и раздаёт поток на несколько площадок. OBS собирает сцену, FMS ведёт весь тракт." },
-        { q: "Почему macOS пишет, что приложение повреждено?", a: "Оно не повреждено — сборка просто ещё не заверена Apple, поэтому macOS отправляет её в карантин, как и любой неподписанный файл из интернета. Выполните один раз <code>xattr -dr com.apple.quarantine \"/Applications/Flumixa Media Server.app\"</code>, и приложение будет открываться как обычно. Подпись — в ближайших планах." },
+        { q: "Почему macOS может заблокировать бету?", a: "Бета не прошла нотаризацию Apple. Используйте архив из официального релиза. Если приложение не открывается, сообщите точный текст предупреждения и версию macOS." },
         { q: "Куда сохраняются записи?", a: "В папку, которую вы выбираете в разделе Recordings → Change folder; по умолчанию это системная папка «Видео». Файлы пишутся в обычный MP4 без повторного кодирования, поэтому битрейт на выходе совпадает с исходным." },
         { q: "На сколько площадок можно вещать одновременно?", a: "Жёсткого ограничения нет — предел задаёт ваш исходящий канал, потому что каждая площадка получает полную копию потока. Например, эфир на 6 Мбит/с в четыре места потребует около 24 Мбит/с отдачи." },
-        { q: "Куда писать об ошибках и пожеланиях?", a: "В issues на GitHub. Укажите операционную систему и её версию, версию FMS (раздел About), шаги для воспроизведения и приложите <code>app.log</code> — путь к нему есть в инструкции по установке. Отвечаем в течение нескольких дней." },
+        { q: "Куда писать об ошибках и пожеланиях?", a: "В issues на GitHub. Укажите операционную систему и её версию, версию FMS (раздел About), шаги для воспроизведения и приложите <code>app.log</code>, если он доступен. Отвечаем в течение нескольких дней." },
       ],
     },
     finalcta: {
@@ -329,11 +331,11 @@ export const DICT: Record<Lang, Dict> = {
       product_h: "Продукт",
       community_h: "Сообщество",
       docs_h: "Документация",
-      product: [["Возможности", "#features"], ["Скриншоты", "#screenshots"], ["Дорожная карта", "#roadmap"], ["Скачать", "#install"]],
+      product: [["Возможности", "#features"], ["Эскизы интерфейса", "#screenshots"], ["Дорожная карта", "#roadmap"], ["Скачать", "#install"]],
       community: [["GitHub", "https://github.com/flumixa/fms"], ["Issues", "https://github.com/flumixa/fms/issues"], ["Releases", "https://github.com/flumixa/fms/releases"]],
-      docs: [["Установка", "https://github.com/flumixa/fms#installation"], ["Быстрый старт", "https://github.com/flumixa/fms#quick-start"], ["Вопросы и ответы", "#faq"]],
+      docs: [["Установка", "#install"], ["Быстрый старт", "#quickstart"], ["Вопросы и ответы", "#faq"]],
       copy: "© 2026 Александр Шарапов. Все права защищены.",
-      version: "Публичная бета · v0.1",
+      version: `Публичная бета · ${BETA_TAG}`,
     },
     a11y: {
       langSwitcher: "Язык интерфейса",
