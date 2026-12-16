@@ -1,6 +1,7 @@
 "use client";
 
 import { Download as DownloadIcon } from "lucide-react";
+import { BETA_ASSETS, BETA_RELEASE_URL, betaDownloadUrl } from "@/lib/release";
 import { useLang } from "@/lib/LanguageContext";
 import { OsIconEl } from "./icons/OsIcons";
 
@@ -27,19 +28,18 @@ export function Download() {
               <p>{c.desc}</p>
               <a
                 className="btn btn-primary"
-                href="https://github.com/flumixa/fms/releases"
-                target="_blank"
-                rel="noopener noreferrer"
+                href={betaDownloadUrl(c.icon)}
+                aria-label={`${t.cta.download}: ${c.os} (${c.arch})`}
               >
                 <DownloadIcon className="icon" aria-hidden />
                 <span>{t.cta.download}</span>
               </a>
-              <div className="filename">{c.file}</div>
+              <div className="filename">{BETA_ASSETS[c.icon]}</div>
             </div>
           ))}
         </div>
         <p className="dl-docs">
-          <a href="https://github.com/flumixa/fms#installation" target="_blank" rel="noopener noreferrer">
+          <a href={BETA_RELEASE_URL} target="_blank" rel="noopener noreferrer">
             {t.download.docs}
           </a>
         </p>

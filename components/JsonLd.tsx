@@ -1,4 +1,5 @@
 import { DICT, type Lang } from "@/lib/i18n";
+import { BETA_ASSETS, BETA_RELEASE_URL, BETA_TAG, betaDownloadUrl } from "@/lib/release";
 import { SITE, seoFor } from "@/lib/seo";
 
 /** FAQ answers carry inline markup for the page; structured data wants plain text. */
@@ -9,6 +10,7 @@ function plain(html: string): string {
 export function JsonLd({ lang }: { lang: Lang }) {
   const t = DICT[lang];
   const seo = seoFor(lang);
+  const installUrl = `${SITE.url}/${lang}#install`;
   const appId = `${SITE.url}/#software`;
   const orgId = `${SITE.url}/#organization`;
   const personId = `${SITE.url}/#author`;
@@ -21,16 +23,15 @@ export function JsonLd({ lang }: { lang: Lang }) {
     alternateName: ["Flumixa FMS", "FMS"],
     applicationCategory: "MultimediaApplication",
     applicationSubCategory: "Live streaming software",
-    operatingSystem: "macOS 11+, Windows 10, Windows 11, Linux",
+    operatingSystem: "macOS (Apple Silicon), Windows (x64), Linux (x64)",
     description: seo.description,
     url: SITE.url,
     image: `${SITE.url}/opengraph-image`,
-    softwareVersion: "0.1",
-    releaseNotes: `${SITE.url}/#roadmap`,
-    downloadUrl: `${SITE.repo}/releases`,
-    installUrl: `${SITE.repo}#installation`,
-    softwareHelp: { "@type": "CreativeWork", url: `${SITE.repo}#installation` },
-    fileSize: "150 MB",
+    softwareVersion: BETA_TAG.slice(1),
+    releaseNotes: BETA_RELEASE_URL,
+    downloadUrl: (Object.keys(BETA_ASSETS) as Array<keyof typeof BETA_ASSETS>).map(betaDownloadUrl),
+    installUrl,
+    softwareHelp: { "@type": "CreativeWork", url: installUrl },
     isAccessibleForFree: true,
     inLanguage: ["en", "ru"],
     author: { "@id": personId },
@@ -43,7 +44,6 @@ export function JsonLd({ lang }: { lang: Lang }) {
       category: "free",
     },
     featureList: t.features.items.map((f) => `${f.t}: ${f.d}`),
-    screenshot: [`${SITE.url}/opengraph-image`],
   };
 
   const organization = {

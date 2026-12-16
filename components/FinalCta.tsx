@@ -12,9 +12,7 @@ export function FinalCta() {
         <div className="ctas">
           <a
             className="btn btn-primary btn-lg"
-            href="https://github.com/flumixa/fms/releases"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#install"
           >
             {t.finalcta.cta_dl}
           </a>
